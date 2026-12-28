@@ -1,12 +1,13 @@
-/**
- * Lightweight application health endpoint.
- * This app processes images locally and does not require a database.
- */
+import { db } from "@/db";
+import { sql } from "drizzle-orm";
+
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  return Response.json({
-    ok: true,
-    service: "photo-collage-studio",
-  });
+  try {
+    await db.execute(sql`select 1`);
+    return Response.json({ ok: true });
+  } catch {
+    return Response.json({ ok: false }, { status: 500 });
+  }
 }
